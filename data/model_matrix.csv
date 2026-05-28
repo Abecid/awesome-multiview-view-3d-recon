@@ -1,0 +1,28 @@
+Category,Model,Default?,Input,Output,Strength,Weakness,Best Regime,Links
+Segmentation,SAM3.1,Yes,Frames + text/exemplar prompts,Masks/masklets,Open-vocabulary video segmentation and faster multi-object tracking,New release/auth/checkpoint setup,All regimes,https://github.com/facebookresearch/sam3
+Segmentation,Cutie,Optional,Frames + initial masks,Refined VOS masks,Great manual/refinement VOS tool,Needs prompts/initial masks,All regimes,https://github.com/hkchengrex/Cutie
+Static 3D,VGGT,Yes fallback,Images,Camera/depth/pointmaps/tracks,Clean code and COLMAP export,Static-biased,Static camera/background plates,https://github.com/facebookresearch/vggt
+Static 3D,VGGT-Omega,Yes primary if usable,Images/sequences,Camera/depth/geometry,Scaled stronger VGGT for static/dynamic scenes,Newer less battle-tested,Static + mild dynamic,https://vggt-omega.github.io/
+Depth,Depth Anything 3,Yes refinement,Images +/- poses,Depth/pose/3D Gaussians,Multi-view and pose-conditioned depth,Scale/convention must be checked,Depth refinement,https://github.com/bytedance-seed/depth-anything-3
+Framework,MapAnything,Optional,Images/poses/depth/calibration,Metric 3D outputs,Unified interface for many tasks/models,Framework overhead,Long-term modularity,https://github.com/facebookresearch/map-anything
+Static 3D,Fast3R,Optional,Large image sets,Camera/reconstruction,Scales to 1000+ images,Not dynamic-aware,Huge keyframe pools,https://github.com/facebookresearch/fast3r
+Static 3D,GenWildSplat,Optional,Sparse unposed images,3D Gaussian scene,Handles sparse in-the-wild transient/appearance issues,Static only,Appearance-varied sparse static scenes,https://github.com/Vinayak-VG/GenWildSplat
+Moving 4D,PAGE-4D,Moving primary,Dynamic video/images,Cameras/depth/pointcloud/dynamic mask,Disentangles dynamic regions for pose vs geometry,Young code/API,Moving-camera dynamic clips,https://page4d.github.io/
+Moving 4D,MegaSaM,Moving fallback,Monocular dynamic video,Cameras/depth,Robust casual dynamic video structure/motion,Not compositional humans,Moving-camera clips,https://github.com/mega-sam/mega-sam
+Moving SLAM,MASt3R-SLAM,Moving optional,Monocular video,Trajectory/dense map,Loop closure/global optimization,Dynamic actors need masks,Long moving clips,https://github.com/rmurai0610/MASt3R-SLAM
+Moving 4D,MonST3R,Optional,Dynamic video,Dynamic point cloud + camera poses,Useful baseline/static-dynamic segmentation,Memory/convention friction,Comparison/fallback,https://github.com/Junyi42/monst3r
+Streaming 3D,CUT3R,Optional,Image stream,Pointmaps/cameras,Stateful/linear memory,Not TV-specific,Long streams,https://github.com/CUT3R/CUT3R
+Dynamic 4D,V-DPM,Experimental,Video/multi-view,Dynamic point maps,Full 3D motion of points,Not human-parametric,Research backend,https://github.com/eldar/vdpm
+Dynamic 4D,4RC,Experimental,Monocular video,Queryable 4D geometry/motion,Encode-once query-anytime,Needs canonicalization,Research backend,https://github.com/Luo-Yihang/4RC
+Dynamic 4D,Any4D,Experimental,RGB video +/- sensors,Dense metric 4D,Multi-modal metric 4D,Young code/general,Research backend,https://github.com/Any-4D/Any4D
+Multiview 4D,NoPo4D,Conditional,Synchronized unposed multiview videos,Dynamic 3D Gaussians,Feed-forward pose-free dynamic multiview,Wrong for edited non-synced cuts,Synchronized multiview only,https://bralani.github.io/nopo4d_html/
+Human,SAM-Body4D,Yes,Video + masklets,Temporally consistent body meshes,Training-free and occlusion-aware,Needs good masks/head still uncertain,Head/pose extraction,https://github.com/gaomingqi/sam-body4d
+Human,SAM 3D Body,Yes submodule,Image + prompt,Full-body HMR/MHR mesh,Strong promptable single-image body/feet/hands,Per-frame not globally aligned,Human pose,https://github.com/facebookresearch/sam-3d-body
+Human,PromptHMR,Fallback,Image + boxes/masks/prompts,SMPL-X,Promptable and robust to side info,Temporal smoothing needed,Human pose fallback,https://github.com/yufu-wang/PromptHMR
+Human,GVHMR,Optional,Video,World-grounded human motion,Good trajectory prior,Not full scene alignment,Trajectory prior,https://github.com/zju3dv/GVHMR
+Human-scene,JOSH,Optional refinement,Human init + scene + cameras,Contact-optimized humans/scene,Heavy optimization/setup,Refinement,https://github.com/genforce/JOSH
+Human-scene,CHROMM,Future/conditional,Synchronized multiview video,Cameras + scene point cloud + humans,Closest joint model for synced multiview,Code unreleased at audit time,Synchronized multiview,https://nstar1125.github.io/chromm/
+TV pipeline,ShowMak3r,Conceptual,TV clips,Compositional stage+actors,3DLocator/ShotMatcher are exactly relevant,Code unreleased and heavier than v0,Design blueprint,https://nstar1125.github.io/showmak3r/
+Representation,Point cloud/surfels,Yes,Cameras+depth+RGB,XYZ/RGB/confidence,Easiest EgoX prior and inspectable,Holes/no view-dependent appearance,V0 static scene,N/A
+Representation,Splatfacto-W/gsplat,Optional,Posed images/points,3D Gaussians,Smoother high-quality renders,CUDA/training complexity,Quality upgrade,https://kevinxu02.github.io/splatfactow/
+Ego video,EgoX,Yes,exo.mp4+ego_Prior+depth+camera meta,Ego video,Released exo-to-ego baseline,Single fixed exo camera assumption,Ego-view baseline,https://github.com/DAVIAN-Robotics/EgoX
